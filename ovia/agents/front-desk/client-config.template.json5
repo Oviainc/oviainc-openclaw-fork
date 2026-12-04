@@ -1,0 +1,81 @@
+// OVIA Front Desk agent: per-client configuration template (JSON5).
+//
+// Copy this file, fill every placeholder with the client business's own
+// facts, and save the result as the agent block of the client's
+// openclaw.json, following SETUP.md in this folder. Placeholders only in
+// this template: no real business is described here. Keep the filled file
+// out of git; it names a real business and a real escalation contact.
+
+{
+  frontDesk: {
+    // The business the agent answers for. One business per configuration.
+    businessName: "<BUSINESS NAME>",
+    // Language the agent opens in before a customer writes: "en", "fr" or "es".
+    // After the first customer message, the agent matches the customer's language.
+    defaultLanguage: "<en | fr | es>",
+
+    identity: {
+      // The name customers see, for example "Front desk, <BUSINESS NAME>".
+      name: "Front desk, <BUSINESS NAME>",
+      theme: "front desk for <BUSINESS NAME>: first answer, qualification, Assessment booking, conversation register",
+    },
+
+    // The fact sheet. The agent states facts from this block only; anything
+    // outside it escalates to a person. Keep each entry short and checkable.
+    facts: {
+      services: [
+        "<SERVICE 1, one line, as the business describes it>",
+        "<SERVICE 2, one line>",
+      ],
+      hours: "<OPENING HOURS, with days, in the business's local time>",
+      serviceArea: "<AREA SERVED, or: remote, wherever the work is>",
+      // The free alternative offered when a customer declines the Assessment.
+      // Name a real step the business actually offers, or set to null.
+      freeAlternative: "<FREE FIRST STEP, for example a short introductory call, or null>",
+      // What a customer should bring or prepare for the Assessment.
+      assessmentPreparation: "<PREPARATION NOTES, or: nothing to prepare>",
+    },
+
+    // The one priced step the agent may name: the Assessment, $495, credited
+    // in full. No other price is ever quoted by the agent. Set enabled to
+    // false for a business that does not run the Assessment step; the agent
+    // then books the business's own first appointment instead and quotes
+    // nothing at all.
+    assessment: {
+      enabled: true,
+      price: 495,
+      currency: "<CURRENCY, for example CAD or USD>",
+      creditedInFull: true,
+      // Sitting length and the booking window, in the business's local time.
+      durationMinutes: "<for example 60>",
+      bookingHours: "<HOURS DURING WHICH ASSESSMENTS CAN BE BOOKED>",
+    },
+
+    // Escalation: the person who receives hand-offs. The agent stops handling
+    // a thread the moment it escalates and sends this contact the full thread.
+    escalation: {
+      contactName: "<ESCALATION CONTACT NAME>",
+      contactRoute: "<EMAIL OR PHONE THE HAND-OFF IS SENT TO>",
+      // Channels the hand-off itself travels on, for example email.
+      handoffChannel: "<HAND-OFF CHANNEL>",
+    },
+
+    // Channels the agent answers on. Enable only what the business runs;
+    // channel tokens and allow-lists live in the channels block of
+    // openclaw.json, never in this template.
+    channels: {
+      whatsapp: false,
+      telegram: false,
+      signal: false,
+      email: false,
+      webchat: false,
+    },
+
+    // The register: one row per conversation, fields per agent.md.
+    register: {
+      // Where the register file lives, inside the client's own workspace.
+      path: "<WORKSPACE PATH, for example ~/.openclaw/workspace/front-desk-register.csv>",
+      format: "csv",
+    },
+  },
+}
