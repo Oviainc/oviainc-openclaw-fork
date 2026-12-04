@@ -11,6 +11,8 @@ This fork of [openclaw/openclaw](https://github.com/openclaw/openclaw) carries a
   - [`skills/ovia-scheduling-followup`](../skills/ovia-scheduling-followup/SKILL.md) — appointment reminders and no-show prevention sequences in English, French, and Spanish.
   - [`skills/ovia-quote-invoice-chase`](../skills/ovia-quote-invoice-chase/SKILL.md) — the quote and invoice follow-up rhythm, with promise-to-pay handling.
 
+- **The OVIA Front Desk agent** (`ovia/agents/front-desk/`) — the layer's first sellable agent: a front desk a client business runs to answer customer messages, qualify enquiries, book the Assessment, and log every conversation to a register. The folder carries the agent definition, a per-client configuration template, a setup guide with acceptance checks, and a README in English, French, and Spanish.
+
 ## How the layer stays separate
 
 - **Additive only.** No upstream file is modified, renamed, or deleted by the layer. The single exception is the fork's own `README.md`, which carries a short "Ovia Inc layer" section under the fork's modification-reference note and points here.
