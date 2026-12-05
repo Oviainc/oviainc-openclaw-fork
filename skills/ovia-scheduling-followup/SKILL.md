@@ -44,18 +44,34 @@ The reminder rhythm that keeps appointments kept: confirm early, remind twice, f
 
 ## Templates
 
-**Confirmation — EN:** "Hello [Name], your appointment is confirmed for [date] at [time]: [service]. A calendar invite is attached. To reschedule, reply to this message."
+**Confirmation, EN:** "Hello [Name], your appointment is confirmed for [date] at [time]: [service]. A calendar invite is attached. To reschedule, reply to this message."
 **FR:** « Bonjour [Nom], votre rendez-vous est confirmé pour le [date] à [heure] : [service]. Une invitation calendrier est jointe. Pour déplacer le rendez-vous, répondez simplement à ce message. »
 **ES:** "Hola [Nombre], su cita está confirmada para el [fecha] a las [hora]: [servicio]. Adjuntamos una invitación de calendario. Para cambiar la cita, responda a este mensaje."
 
-**Reminder, 24 hours before — EN:** "Hello [Name], a reminder of your appointment tomorrow, [date] at [time]: [service]. Reply YES to confirm, or tell us if another time suits better."
+**Reminder, 24 hours before, EN:** "Hello [Name], a reminder of your appointment tomorrow, [date] at [time]: [service]. Reply YES to confirm, or tell us if another time suits better."
 **FR:** « Bonjour [Nom], petit rappel de votre rendez-vous demain, le [date] à [heure] : [service]. Répondez OUI pour confirmer, ou dites-nous si un autre moment convient mieux. »
 **ES:** "Hola [Nombre], le recordamos su cita de mañana, [fecha] a las [hora]: [servicio]. Responda SÍ para confirmar, o díganos si otro horario le conviene más."
 
-**Reminder, 2 hours before — EN:** "Hello [Name], we look forward to seeing you today at [time] for [service]. [Place or joining detail]. Safe travels."
+**Reminder, 2 hours before, EN:** "Hello [Name], we look forward to seeing you today at [time] for [service]. [Place or joining detail]. Safe travels."
 **FR:** « Bonjour [Nom], au plaisir de vous voir aujourd'hui à [heure] pour [service]. [Lieu ou détail de connexion]. À tout à l'heure. »
 **ES:** "Hola [Nombre], le esperamos hoy a las [hora] para [servicio]. [Lugar o detalle de conexión]. Hasta pronto."
 
-**No-show follow-up — EN:** "Hello [Name], we missed you today at [time]. We hope everything is well. Two times are open to rebook: [option 1] or [option 2]. Reply with the one that suits, and the appointment is set."
+**No-show follow-up, EN:** "Hello [Name], we missed you today at [time]. We hope everything is well. Two times are open to rebook: [option 1] or [option 2]. Reply with the one that suits, and the appointment is set."
 **FR:** « Bonjour [Nom], nous vous avons manqué aujourd'hui à [heure]. Nous espérons que tout va bien. Deux moments sont libres pour reprendre rendez-vous : [option 1] ou [option 2]. Répondez avec celui qui vous convient, et le rendez-vous est fixé. »
 **ES:** "Hola [Nombre], hoy le echamos de menos a las [hora]. Esperamos que todo esté bien. Hay dos horarios libres para reagendar: [opción 1] u [opción 2]. Responda con el que prefiera y la cita queda fijada."
+
+## Money fields on the appointment record
+
+The appointment record carries the money story of the visit, recorded in the appointment tool at the time it happens, never reconstructed later:
+
+- **Deposit paid:** amount and date recorded when a deposit is taken, so reminders never ask for money already held.
+- **Deposit outcome:** at the visit, the deposit is marked Applied, Refunded, Kept, or Credit, with the balance adjusted to match.
+- **Balance paid:** the closing payment is recorded with a receipt note the client can be sent; a paid balance closes the appointment's money fields.
+- **Tips:** recorded on the appointment when given, so the day's totals read complete.
+
+## No-show counting and packages
+
+- **Repeat no-show count:** the record counts no-shows on a rolling 90 day window per person; the count, not a feeling, decides when automatic rebooking offers stop and a human reviews booking conditions.
+- **By person view:** appointments group by person, so history, no-show count, deposits, and balances for one client read on one screen before any message is drafted.
+- **Prepaid packages:** sessions bought in a package are counted down on the record (used and remaining read at a glance); a reminder for a package session names the remaining count only when the client asks.
+- **Aftercare:** a post visit note field carries the aftercare line for the service given; the follow up message draws from that note rather than a generic closing.
